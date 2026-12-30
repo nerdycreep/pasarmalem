@@ -142,7 +142,7 @@ img,canvas{-webkit-user-drag:none}
 #letter:before{inset:-13px auto auto 50%;width:110px;height:30px;translate:-50%;rotate:2deg;border-radius:0;background:repeating-linear-gradient(45deg,#f08bb0cc 0 8px,#ffc2dacc 8px 16px);box-shadow:0 2px 4px #0003}
 #letter:after{left:auto;top:auto;right:16px;bottom:-20px;width:54px;height:54px;content:"\2665";border-radius:46% 54% 50% 50%;font:28px/52px serif;text-align:center;color:#f7b7c8;background:radial-gradient(circle at 35% 30%,#d8466a,#7c1030 75%);box-shadow:0 4px 8px #0007,inset 0 0 0 5px #0002}
 section{min-height:100vh;min-height:100dvh;padding-bottom:calc(140px + env(safe-area-inset-bottom,0px));gap:14px}
-#game,#ring{width:min(94vw,380px,42vh);width:min(94vw,380px,42dvh);height:auto}
+#game,#ring{width:min(94vw,380px,36vh);width:min(94vw,380px,36dvh);height:auto}
 .modal{padding-bottom:130px;align-content:safe center}
 </style>
 </head>
@@ -298,7 +298,7 @@ rc.onpointerdown=lemparkan;
 onkeydown=e=>{if(e.code==='Space'&&$('s3').classList.contains('on')){e.preventDefault();lemparkan()}};
 $('prize').onclick=()=>{
  let terbuka=false;
- open_(`<p id="tip">Rub to uncover</p><div class="photo"></div>`,()=>{if(terbuka)$('toLetter').style.display='block'});
+ open_(`<p id="tip">Rub to uncover</p><div class="photo"></div>`,()=>{if(terbuka){$('toLetter').style.display='block';$('prize').style.display='none'}});
  const box=document.querySelector('.photo'),im=new Image();
  const pas=r=>{box.style.aspectRatio=r;box.style.width=`min(100%,${52*r}vh)`};
  pas(.8);im.onload=()=>pas(im.naturalWidth/im.naturalHeight);im.src='photo1.jpg';
